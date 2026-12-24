@@ -14,4 +14,4 @@ public:
         if (N%2==1) ans -= mat[N/2][N/2];//扣掉中間重複
         return ans;
     }
-};
+}; 
