@@ -1,19 +1,19 @@
-//week09-3.cpp¾Ç²ß­pµe Matrix ²Ä4ÃD
+//week09-3.cppå­¸ç¿’è¨ˆç•« Matrix ç¬¬4é¡Œ
 // LeetCode 73. Set Matrix Zeroes
-// ¹J¨ì0,§â¾î±ø¡Bª½±ø, ³£§ï¦¨0
+// é‡åˆ°0,æŠŠæ©«æ¢ã€ç›´æ¢, éƒ½æ”¹æˆ0
 class Solution {
 public:
-    // ¨S¦³ return ®@! ¦]¬°­n in place ª½±µ§ï matrix
+    // æ²’æœ‰ return å“¦! å› ç‚ºè¦ in place ç›´æ¥æ”¹ matrix
     void setZeroes(vector<vector<int>>& matrix) {
         int M = matrix.size(), N = matrix[0].size();
         vector<int> left(M);
         vector<int> up(N);
-        // ¨â­Ó¨BÆJ: (1) ¥´¤Ä¤Ä, (2) ¦A¦Ã¬V¾ã±ø (­ì¨Óªº¯x°})
-        for (int i=0; i<M; i++) { // ¥ª¤âi ¹ïÀ³ M
-            for (int j=0; j<N; j++) { // ¥k¤âj ¹ïÀ³ N
-                if (matrix[i][j]==0) { // ¹J¨ì 0 ­n¥´¤Ä¤Ä
-                    left[i] = 1; // ¥´¤Ä¤Ä
-                    up[j] = 1; // ¥´¤Ä¤Ä
+        // å…©å€‹æ­¥é©Ÿ: (1) æ‰“å‹¾å‹¾, (2) å†æ±¡æŸ“æ•´æ¢ (åŸä¾†çš„çŸ©é™£)
+        for (int i=0; i<M; i++) {// å·¦æ‰‹i å°æ‡‰ M
+            for (int j=0; j<N; j++) {// å³æ‰‹j å°æ‡‰ N
+                if (matrix[i][j]==0) {// é‡åˆ° 0 è¦æ‰“å‹¾å‹¾
+                    left[i] = 1;// æ‰“å‹¾å‹¾
+                    up[j] = 1;// æ‰“å‹¾å‹¾
                 }
             }
         }
