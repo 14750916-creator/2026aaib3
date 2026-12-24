@@ -13,4 +13,4 @@ int main()
     cin >> N;
     f(N);
     cout << "\n";
-}
+} 
