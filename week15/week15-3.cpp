@@ -1,17 +1,19 @@
-// week15-3.cpp ¥I¶OÁôÂÃªº¾Ç²ß­pµe Binary Tree
-// LeetCode 104. Maximum Depth of Binary Tree §ä¨ì tree ¦³´X¼h
+// week15-3.cpp ä»˜è²»éš±è—çš„å­¸ç¿’è¨ˆç•« Binary Tree
+// LeetCode 104. Maximum Depth of Binary Tree æ‰¾åˆ° tree æœ‰å¹¾å±¤
 class Solution {
 public:
-    // ¥i¥Î¡u¨ç¦¡©I¥s¨ç¦¡¡v¨Ó¸Ñ³oÃD¡A¨C¦¸¥u³B²z1­Ónode
+    // å¯ç”¨ã€Œå‡½å¼å‘¼å«å‡½å¼ã€ä¾†è§£é€™é¡Œï¼Œæ¯æ¬¡åªè™•ç†1å€‹node
     int maxDepth(TreeNode* root) {
-        if (root == nullptr) return 0; // ³s§Ú¦Û¤v³£¨S¦³ 0¼h
-        // ¥ªÃä¨S¦³¡B¥kÃä¨S¦³¡A¥u¦³ §Ú¦Û¤v ¡u©t³æ1­Ó¤H¡v return 1
-        if (root->left == nullptr && root->right == nullptr) return 1;
+        // çµ‚æ­¢æ¢ä»¶:ç©ºç¯€é»(æ ¹æœ¬æ²’æœ‰æ¨¹),æ·±åº¦æ˜¯0
+        if (root==nullptr) return 0; //é€£æˆ‘è‡ªå·±éƒ½æ²’æœ‰ 0å±¤
+        //è‘‰å­ç¯€é»
+        // å·¦é‚Šæ²’æœ‰ã€å³é‚Šæ²’æœ‰ï¼Œåªæœ‰æˆ‘è‡ªå·±ã€Œå­¤å–®1å€‹äººã€ return 1
+        if (root->left==nullptr && root->right==nullptr) return 1;
         int left = maxDepth(root->left), right = maxDepth(root->right);
-        return max(left, right) + 1; // ¥ª¥k³£¡u¨ç¦¡©I¥s¨ç¦¡¡v§ä³Ì¤jªº¼h¼Æ¡A¦A¥[ §Ú¦Û¤v 1¼h
+        return max(left, right) + 1; //å·¦å³éƒ½ã€Œå‡½å¼å‘¼å«å‡½å¼ã€æ‰¾æœ€å¤§çš„å±¤æ•¸ï¼Œå†åŠ æˆ‘è‡ªå·±1å±¤
     }
 };
-//§âºñ¦âªº(¸ê®Æµ²ºcªº)µù¸Ñ¿ï°_¨Ó,Ctrl-x°Å¤U,Ctrl-V¶K¨ì«á­±,¤£­n¾×¨ì
+//æŠŠç¶ è‰²çš„(è³‡æ–™çµæ§‹çš„)è¨»è§£é¸èµ·ä¾†,Ctrl-xå‰ªä¸‹,Ctrl-Vè²¼åˆ°å¾Œé¢,ä¸è¦æ“‹åˆ°
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
