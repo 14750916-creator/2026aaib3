@@ -4,7 +4,7 @@
 class Solution {
 public:
     //沒有return哦! 因為要in place直接改 matrix
-    void setZeroes(vector<vector<int>>& matrix) {
+    void setZeroes(vector<vector<int>>& matrix) {//M是有幾條橫列,N是有幾條直行
         int M = matrix.size(), N = matrix[0].size();
         vector<int> left(M);
         vector<int> up(N);
