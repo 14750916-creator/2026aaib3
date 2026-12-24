@@ -1,4 +1,4 @@
-// week09-1b.cpp ¾Ç²ß­pµe Matrix ²Ä2ÃD
+// week09-1b.cpp 學習計畫 Matrix 第2題
 class Solution {
 public:
     int diagonalSum(vector<vector<int>>& mat){
