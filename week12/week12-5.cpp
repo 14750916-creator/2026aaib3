@@ -19,7 +19,7 @@ public:
         }
         ListNode* ans = new ListNode(999);
         ListNode* now = ans;
-        for(int i=a.size()-1; i>=0; i--) {
+        for(int i=a.size()-1; i>=0; i--) {//從尾巴往前讀,達成反轉
             now->next = new ListNode( a[i] );
             now = now->next;
         }
