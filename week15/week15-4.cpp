@@ -1,25 +1,25 @@
-// week15-4.cpp ¾Ç²ß­pµe Binary Tree ²Ä2ÃD
-// LeetCode 111. Minimum Depth of Binary Tree ¸­¤lªº³Ì¤p²`«×
+// week15-4.cpp å­¸ç¿’è¨ˆç•« Binary Tree ç¬¬2é¡Œ
+// LeetCode 111. Minimum Depth of Binary Tree è‘‰å­çš„æœ€å°æ·±åº¦
 class Solution {
 public:
-    // ¤@¼Ë¥Î¡u¨ç¦¡©I¥s¨ç¦¡¨Ó¼g¡A¦ı¦³¤@¨Ç¨Ç¤£¦P¡A»İ­n¤pÀ°¤â
-    int helper(TreeNode* root) { // §Ú­Ì¦Û¤vµo©úªº¤pÀ°¤â
-        if (root==nullptr) return 0; // ¨S¦³ªF¦è¡A¬O0¼h
-
-        // ¨S¦³¥ªÃä¤p¸}¸}¡B¨S¦³¥kÃä¤p¸}¸}¡A¥u¦³¦Û¤v©t³æ1­Ó¤H return 1
+    // ä¸€æ¨£ç”¨ã€Œå‡½å¼å‘¼å«å‡½å¼ä¾†å¯«ï¼Œä½†æœ‰ä¸€äº›äº›ä¸åŒï¼Œéœ€è¦å°å¹«æ‰‹
+    int helper(TreeNode* root) { //æˆ‘å€‘è‡ªå·±ç™¼æ˜çš„å°å¹«æ‰‹
+        if (root==nullptr) return 0; // æ²’æœ‰æ±è¥¿ï¼Œæ˜¯0å±¤
+        //è‘‰å­ç¯€é»
+        // æ²’æœ‰å·¦é‚Šå°è…³è…³ã€æ²’æœ‰å³é‚Šå°è…³è…³ï¼Œåªæœ‰è‡ªå·±å­¤å–®1å€‹äºº return 1
         if (root->left==nullptr && root->right==nullptr) return 1;
-
-        // ¥ªÃä¨S¦³¤p¸}¸},¦ı¥kÃä¦³®@! ¥u¬İ¥kÃä
-        if (root->left==nullptr) return helper(root->right) + 1; // ¥[¤W¦Û¤v1¼h
-
-        // ¥kÃä¨S¦³¤p¸}¸},¦ı¥ªÃä¦³®@! ¥u¬İ¥ªÃä
-        if (root->right==nullptr) return helper(root->left) + 1; // ¥[¤W¦Û¤v1¼h
-
-       // ³Ì«á¡A¨âÃä³£¦³¤p¸}¸}¡A¨âÃä³£­n¬İ¡A§ä³Ìµuªº¨º¤@±ø
-        int left = helper(root->left), right = helper(root->right); // ¨âÃä³£­n¬İ
-        return min(left, right) + 1; // ¥[¤W¦Û¤v1¼h
+        //åªæœ‰å³é‚Š
+        // å·¦é‚Šæ²’æœ‰å°è…³è…³,ä½†å³é‚Šæœ‰å“¦! åªçœ‹å³é‚Š
+        if (root->left==nullptr) return helper(root->right) + 1; // åŠ ä¸Šè‡ªå·±1å±¤
+        //åªæœ‰å·¦é‚Š
+        // å³é‚Šæ²’æœ‰å°è…³è…³,ä½†å·¦é‚Šæœ‰å“¦! åªçœ‹å·¦é‚Š
+        if (root->right==nullptr) return helper(root->left) + 1;//åŠ ä¸Šè‡ªå·±1å±¤
+        //å·¦å³é‚Š
+       // æœ€å¾Œï¼Œå…©é‚Šéƒ½æœ‰å°è…³è…³ï¼Œå…©é‚Šéƒ½è¦çœ‹ï¼Œæ‰¾æœ€çŸ­çš„é‚£ä¸€æ¢
+        int left = helper(root->left), right = helper(root->right); // å…©é‚Šéƒ½è¦çœ‹
+        return min(left, right) + 1; // åŠ ä¸Šè‡ªå·±1å±¤
     }
-    int minDepth(TreeNode* root) {
+    int minDepth(TreeNode* root){
         return helper(root);
     }
 };
