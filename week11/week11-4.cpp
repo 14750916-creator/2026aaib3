@@ -8,25 +8,25 @@
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
- //week11-4.cpp ¾Ç²ß­pµe Linked Listed ²Ä1ÃD
+ //week11-4.cpp å­¸ç¿’è¨ˆç•« Linked Listed ç¬¬1é¡Œ
  //LeetCode 21. Merge Two Sorted Lists
  class Solution{
 public:
-    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
+    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2){
         ListNode* ans = new ListNode(999);
         ListNode* now = ans;
-        // ¦pªG ¥ªÃä¦³­È¡B¤£¬OªÅªÅªº ¥kÃä¦³­È¡B¤£¬OªÅªÅªº
-        while ( list1 != nullptr && list2 != nullptr) {
-            if ( list1->val < list2->val ) { // ¥ªÃä¤p¡A¥Î¥ªÃä
-                now->next = new ListNode( list1->val );
+        // å¦‚æžœ å·¦é‚Šæœ‰å€¼ã€ä¸æ˜¯ç©ºç©ºçš„ å³é‚Šæœ‰å€¼ã€ä¸æ˜¯ç©ºç©ºçš„
+        while ( list1 != nullptr && list2 != nullptr){
+            if ( list1->val < list2->val ) { // å·¦é‚Šå°ï¼Œç”¨å·¦é‚Š
+                now->next =new ListNode( list1->val );//æŽ¥ä¸Šå·¦é‚Šçš„å€¼
                 now = now->next;
                 list1 = list1->next;
-            } else { // ¥kÃä¤p¡A¥Î¥kÃä
-                now->next = new ListNode( list2->val );
+            } else { // å³é‚Šå°ï¼Œç”¨å³é‚Š
+                now->next =new ListNode( list2->val );//æŽ¥ä¸Šå³é‚Šçš„å€¼
                 now = now->next;
                 list2 = list2->next;
             }
-        }// ÁÙ¨S¦³¼g§¹, §Ö­n¼g§¹¤F (¦n¹³»Ý­nµe¹Ï, ¤~®e©ö²z¸Ñ°Ú°Ú°Ú)
+        }// é‚„æ²’æœ‰å¯«å®Œ, å¿«è¦å¯«å®Œäº† (å¥½åƒéœ€è¦ç•«åœ–, æ‰å®¹æ˜“ç†è§£å•Šå•Šå•Š)
         if (list1) now->next = list1;
         if (list2) now->next = list2;
         return ans->next;
