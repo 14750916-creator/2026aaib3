@@ -1,17 +1,17 @@
-// week09-1a.cpp ¾Ç²ß­pµe Matrix ²Ä2ÃD
+// week09-1a.cpp å­¸ç¿’è¨ˆç•« Matrix ç¬¬2é¡Œ
 class Solution {
 public:
     int diagonalSum(vector<vector<int>>& mat) {
-        int N = mat.size();//¯x°}ªº¤j¤pN x N
+        int N = mat.size();//çŸ©é™£çš„å¤§å°N x N
         int ans = 0;
-        // °j°é, §â¯x°}ªº¹ï¨¤½u¥[°_¨Ó ¤èªk1
-        for (int i=0; i<N; i++) { // ¥ª¤W¡B¥k¤U ¹ï¨¤½u
+        // è¿´åœˆ, æŠŠçŸ©é™£çš„å°è§’ç·šåŠ èµ·ä¾† æ–¹æ³•1
+        for(int i=0; i<N; i++) {//å·¦ä¸Šã€å³ä¸‹ å°è§’ç·š
             ans += mat[i][i];
         }
-        for (int i=0; i<N; i++) { // ¥ª¤U¡B¥k¤W ¹ï¨¤½u
+        for(int i=0; i<N; i++) {//å·¦ä¸‹ã€å³ä¸Š å°è§’ç·š
             ans += mat[N-1-i][i];
         }
-        if (N%2==1) ans -= mat[N/2][N/2]; // ¦©±¼¤¤¶¡­«½Æ
+        if (N%2==1) ans -= mat[N/2][N/2];//æ‰£æ‰ä¸­é–“é‡è¤‡
         return ans;
     }
 };
