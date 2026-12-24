@@ -8,18 +8,18 @@
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
-// Linked List ²Ä4ÃD
+// Linked List ç¬¬4é¡Œ
 class Solution {
 public:
-    ListNode* reverse(ListNode* head) {
-        vector<int> a; // ¦ùÁY¦Û¦pªº°}¦C,­n§â Linked List ¸Ì­±ªº­È copy ¨ì°}¦C
+    ListNode* reverse(ListNode* head){
+        vector<int> a; //ä¼¸ç¸®è‡ªå¦‚çš„é™£åˆ—,è¦æŠŠ Linked List è£¡é¢çš„å€¼ copy åˆ°é™£åˆ—
         while (head != nullptr) {
-            a.push_back( head->val );
-            head = head->next;
+            a.push_back( head->val );//ä¾åºè’é›†æ¯å€‹ç¯€é»žçš„å€¼
+            head = head->next;//èµ°åˆ°ä¸‹ä¸€å€‹ç¯€é»ž
         }
         ListNode* ans = new ListNode(999);
         ListNode* now = ans;
-        for (int i=a.size()-1; i>=0; i--) {
+        for(int i=a.size()-1; i>=0; i--) {
             now->next = new ListNode( a[i] );
             now = now->next;
         }
@@ -29,20 +29,20 @@ public:
         l1 = reverse(l1);
         l2 = reverse(l2);
 
-        ListNode* ans = new ListNode(999); // ¤W¶g±Ðªº¤u¨ã1
-        ListNode* now = ans; // ¤W¶g±Ðªº¤u¨ã2
-        int carry = 0; // ¶i¦ì,week12­«ÂI
-        // ·sªºª©¥»,¥u­nÁÙ¦³³Ñ¥ô¤@±ø,´NÄ~Äò°j°é
-        while ( l1 != nullptr || l2 != nullptr ) { // §â && §ï¦¨ ||
-            if (l1 != nullptr) carry += l1->val; // ¦pªG l1 ÁÙ¦³,´N§â val ¥[¶i¥h
-            if (l2 != nullptr) carry += l2->val; // ¦pªG l2 ÁÙ¦³,´N§â val ¥[¶i¥h
+        ListNode* ans = new ListNode(999); //ä¸Šé€±æ•™çš„å·¥å…·1:å‡é ­ç¯€é»ž(ä½”ä½ç”¨)
+        ListNode* now = ans; // ä¸Šé€±æ•™çš„å·¥å…·2
+        int carry = 0; // é€²ä½,week12é‡é»ž
+        // æ–°çš„ç‰ˆæœ¬,åªè¦é‚„æœ‰å‰©ä»»ä¸€æ¢,å°±ç¹¼çºŒè¿´åœˆ
+        while ( l1 != nullptr || l2 != nullptr ) {//æŠŠ&&æ”¹æˆ ||,é¿å…é•·åº¦ä¸åŒæ™‚ææ—©çµæŸ
+            if (l1 != nullptr) carry +=l1->val; // å¦‚æžœ l1 é‚„æœ‰,å°±æŠŠ val åŠ é€²åŽ»
+            if (l2 != nullptr) carry +=l2->val; // å¦‚æžœ l2 é‚„æœ‰,å°±æŠŠ val åŠ é€²åŽ»
             now->next = new ListNode( carry % 10 );
-            carry = carry / 10; // ¶i¦ì,week12­«ÂI
+            carry = carry / 10; // é€²ä½,week12é‡é»ž
             now = now->next;
-            if (l1 != nullptr) l1 = l1->next; // ¦pªGÁÙ¦³,¤~¯à´«¤U¤@µ§
+            if (l1 != nullptr) l1 = l1->next; // å¦‚æžœé‚„æœ‰,æ‰èƒ½æ›ä¸‹ä¸€ç­†
             if (l2 != nullptr) l2 = l2->next;
         }
-        if (carry) now->next = new ListNode(carry); // Â÷¶}°j°é«á,¦pªGÁÙ¦³ carry ¶i¦ì,¤£¯àº|±¼
+        if (carry) now->next = new ListNode(carry); // é›¢é–‹è¿´åœˆå¾Œ,å¦‚æžœé‚„æœ‰ carry é€²ä½,ä¸èƒ½æ¼æŽ‰
         return reverse(ans->next);
     }
 };
