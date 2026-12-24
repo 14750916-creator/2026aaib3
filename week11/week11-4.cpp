@@ -21,7 +21,7 @@ public:
                 now->next =new ListNode( list1->val );//接上左邊的值
                 now = now->next;
                 list1 = list1->next;
-            } else { // 右邊小，用右邊
+            } else { // 右邊小(或一樣大)，用右邊
                 now->next =new ListNode( list2->val );//接上右邊的值
                 now = now->next;
                 list2 = list2->next;
